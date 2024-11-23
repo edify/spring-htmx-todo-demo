@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: Spring Kotlin HTMX Todos Demo
+  datasource:
+    url: jdbc:postgresql://localhost:5432/demo
+    username: demo
+    password: demo
+  webflux:
+    hiddenmethod:
+      filter:
+        enabled: true
+  security:
+    oauth2:
+      client:
+        registration:
+          auth0:
+            client-id: xxxx
+            client-secret: xxxx
+        provider:
+          auth0:
+            issuer-uri: https://AUTH0_TENANT.us.auth0.com/
+  jooq:
+    sql-dialect: postgres
+  session:
+    redis:
+      namespace: spring:todo-demo
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+server:
+  shutdown: graceful
+
+gg:
+  jte:
+    templateSuffix: .kte

@@ -1,0 +1,141 @@
+import org.gradle.api.tasks.PathSensitivity.RELATIVE
+import org.testcontainers.containers.PostgreSQLContainer
+import org.testcontainers.images.PullPolicy
+
+plugins {
+    kotlin("jvm") version "1.9.25"
+    kotlin("plugin.spring") version "1.9.25"
+    id("org.springframework.boot") version "3.4.0"
+    id("io.spring.dependency-management") version "1.1.6"
+    id("org.flywaydb.flyway") version "11.0.0"
+    id("org.jooq.jooq-codegen-gradle") version "3.19.15"
+}
+
+group = "cr.edify.demo"
+version = "0.0.1-SNAPSHOT"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("org.springframework.boot:spring-boot-starter-jooq")
+    implementation("org.springframework.boot:spring-boot-starter-oauth2-client")
+    implementation("org.springframework.boot:spring-boot-starter-security")
+    implementation("org.springframework.boot:spring-boot-starter-webflux")
+    implementation("org.springframework.session:spring-session-core")
+    implementation("org.springframework.session:spring-session-data-redis")
+    implementation("org.springframework.boot:spring-boot-starter-data-redis-reactive")
+    implementation("org.springframework:spring-r2dbc")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
+    implementation("org.jetbrains.kotlinx:kotlinx-html-jvm:0.11.0")
+    implementation("io.projectreactor.kotlin:reactor-kotlin-extensions")
+    implementation("org.flywaydb:flyway-core")
+    implementation("org.flywaydb:flyway-database-postgresql")
+    implementation("org.jetbrains.kotlin:kotlin-reflect")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
+    implementation("org.jooq:jooq-kotlin")
+    implementation("org.jooq:jooq-kotlin-coroutines:${dependencyManagement.importedProperties["jooq.version"]}")
+    implementation("com.github.f4b6a3:uuid-creator:6.0.0")
+
+    testAndDevelopmentOnly("org.springframework.boot:spring-boot-devtools")
+
+    runtimeOnly("io.micrometer:micrometer-registry-prometheus")
+    runtimeOnly("org.postgresql:postgresql")
+    runtimeOnly("org.postgresql:r2dbc-postgresql")
+
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.boot:spring-boot-testcontainers")
+    testImplementation("io.projectreactor:reactor-test")
+    testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
+    testImplementation("org.springframework.security:spring-security-test")
+    testImplementation("org.testcontainers:junit-jupiter")
+    testImplementation("org.testcontainers:postgresql")
+    testImplementation("org.testcontainers:r2dbc")
+    testImplementation("io.mockk:mockk:1.13.13")
+    testImplementation("com.ninja-squad:springmockk:4.0.2")
+
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    jooqCodegen("org.postgresql:postgresql")
+}
+
+kotlin {
+    compilerOptions {
+        freeCompilerArgs.addAll("-Xjsr305=strict")
+    }
+}
+
+tasks.withType<Test> {
+    useJUnitPlatform()
+}
+
+val databaseContainer = createDatabaseContainer()
+
+flyway {
+    url = databaseContainer.jdbcUrl
+    user = databaseContainer.username
+    password = databaseContainer.password
+}
+
+jooq {
+    configuration {
+        jdbc {
+            driver = "org.postgresql.Driver"
+            url = flyway.url
+            user = flyway.user
+            password = flyway.password
+        }
+        generator {
+            name = "org.jooq.codegen.KotlinGenerator"
+            database {
+                name = "org.jooq.meta.postgres.PostgresDatabase"
+                inputSchema = "public"
+                excludes = "flyway_schema_history"
+            }
+            generate {
+                isDeprecated = false
+                isRecords = true
+                isPojos = false
+                isFluentSetters = true
+                isKotlinNotNullRecordAttributes = true
+                isKotlinNotNullInterfaceAttributes = true
+            }
+            target {
+                packageName = "cr.edify.demo.jooq"
+            }
+            strategy {
+                name = "org.jooq.codegen.DefaultGeneratorStrategy"
+            }
+        }
+    }
+}
+
+tasks.named<org.jooq.codegen.gradle.CodegenTask>("jooqCodegen") {
+    dependsOn(tasks.flywayMigrate)
+
+    inputs.dir("src/main/resources/db/migration")
+        .withPropertyName("migrations")
+        .withPathSensitivity(RELATIVE)
+
+    doLast {
+        databaseContainer.stop()
+    }
+}
+
+tasks.named("compileKotlin") {
+    dependsOn(tasks.named("jooqCodegen"))
+}
+
+fun createDatabaseContainer(): PostgreSQLContainer<*> {
+    val container = PostgreSQLContainer("postgres:17.2").withImagePullPolicy(PullPolicy.alwaysPull())
+    container.start()
+    return container
+}
