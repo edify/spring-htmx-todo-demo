@@ -1,6 +1,8 @@
 package cr.edify.demo.todo.todos
 
 import cr.edify.demo.todo.web.components.Component
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.runBlocking
 import kotlinx.html.ButtonType
 import kotlinx.html.button
 import kotlinx.html.checkBoxInput
@@ -13,7 +15,7 @@ import kotlinx.html.label
 import kotlinx.html.textInput
 import org.springframework.security.web.server.csrf.CsrfToken
 
-fun Component.todosComponent(todos: List<Todo>, csrfToken: CsrfToken) {
+fun Component.todosComponent(todos: Flow<Todo>, csrfToken: CsrfToken) {
     div {
         h1 { +"My Todos" }
         div {
@@ -22,6 +24,9 @@ fun Component.todosComponent(todos: List<Todo>, csrfToken: CsrfToken) {
                 attributes["hx-target"] = "#todos"
                 attributes["hx-post"] = "/todos"
                 attributes["hx-swap"] = "beforeend"
+                attributes["hx-ext"] = "json-enc"
+                attributes["hx-headers"] = "{\"${csrfToken.headerName}\": \"${csrfToken.token}\"}"
+
                 div {
                     label(classes = "visually-hidden") {
                         attributes["for"] = "task"
@@ -35,7 +40,6 @@ fun Component.todosComponent(todos: List<Todo>, csrfToken: CsrfToken) {
                     hiddenInput(name = "completed") {
                         value = "false"
                     }
-                    hiddenInput(name = csrfToken.parameterName) { value = csrfToken.token }
                 }
                 div {
                     button(type = ButtonType.submit, classes = "btn btn-primary") { +"Add" }
@@ -44,8 +48,10 @@ fun Component.todosComponent(todos: List<Todo>, csrfToken: CsrfToken) {
         }
         div(classes = "todos-list") {
             id = "todos"
-            todos.forEach { todo ->
-                editTodoComponent(todo, csrfToken)
+            runBlocking {
+                todos.collect { todo ->
+                    editTodoComponent(todo, csrfToken)
+                }
             }
         }
     }
@@ -60,10 +66,11 @@ fun Component.editTodoComponent(todo: Todo, csrfToken: CsrfToken) {
                 attributes["hx-target"] = "div#todo-${todo.id}"
                 attributes["hx-swap"] = "outerHTML"
                 attributes["hx-trigger"] = "click from:input[name='cb-todo-${todo.id}']"
+                attributes["hx-headers"] = "{\"${csrfToken.headerName}\": \"${csrfToken.token}\"}"
+                attributes["hx-ext"] = "json-enc"
 
                 hiddenInput(name = "task") { value = todo.task }
                 hiddenInput(name = "completed") { value = (!todo.completed).toString() }
-                hiddenInput(name = csrfToken.parameterName) { value = csrfToken.token }
             }
             checkBoxInput(name = "cb-todo-${todo.id}") {
                 attributes["id"] = "cb-todo-${todo.id}"
@@ -78,12 +85,11 @@ fun Component.editTodoComponent(todo: Todo, csrfToken: CsrfToken) {
         }
         div {
             form {
-                attributes["hx-post"] = "/todos/${todo.id}"
+                attributes["hx-delete"] = "/todos/${todo.id}"
                 attributes["hx-target"] = "div#todo-${todo.id}"
                 attributes["hx-swap"] = "delete"
-
-                hiddenInput(name = "_method") { value = "delete" }
-                hiddenInput(name = csrfToken.parameterName) { value = csrfToken.token }
+                attributes["hx-headers"] = "{\"${csrfToken.headerName}\": \"${csrfToken.token}\"}"
+                attributes["hx-ext"] = "json-enc"
 
                 button(classes = "btn btn-danger") {
                     type = ButtonType.submit
