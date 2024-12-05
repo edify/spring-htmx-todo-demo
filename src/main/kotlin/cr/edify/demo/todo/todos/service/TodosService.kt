@@ -1,5 +1,6 @@
-package cr.edify.demo.todo.todos
+package cr.edify.demo.todo.todos.service
 
+import cr.edify.demo.todo.todos.model.Todo
 import kotlinx.coroutines.flow.Flow
 import java.util.UUID
 

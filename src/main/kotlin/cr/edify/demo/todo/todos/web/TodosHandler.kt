@@ -1,9 +1,12 @@
-package cr.edify.demo.todo.todos
+package cr.edify.demo.todo.todos.web
 
+import cr.edify.demo.todo.todos.service.TodosService
+import cr.edify.demo.todo.todos.web.components.editTodoComponent
+import cr.edify.demo.todo.todos.web.components.todosComponent
 import cr.edify.demo.todo.web.components.appComponent
 import cr.edify.demo.todo.web.components.buildFragment
 import cr.edify.demo.todo.web.components.buildHtml
-import kotlinx.coroutines.reactor.awaitSingle
+import kotlinx.coroutines.reactive.awaitFirst
 import kotlinx.coroutines.runBlocking
 import org.springframework.context.annotation.Bean
 import org.springframework.http.MediaType.APPLICATION_JSON
@@ -36,7 +39,7 @@ class TodosHandler(private val todosService: TodosService) {
     @Suppress("UNCHECKED_CAST")
     fun getCsrfToken(req: ServerRequest): CsrfToken {
         val csrfToken = req.attribute(CsrfToken::class.java.name).map { it as Mono<CsrfToken> }
-        return runBlocking { csrfToken.get().awaitSingle() }
+        return runBlocking { csrfToken.get().awaitFirst() }
     }
 
     suspend fun index(req: ServerRequest): ServerResponse {

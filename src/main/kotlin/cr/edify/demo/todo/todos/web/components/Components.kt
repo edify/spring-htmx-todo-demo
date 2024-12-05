@@ -1,32 +1,32 @@
-package cr.edify.demo.todo.todos
+package cr.edify.demo.todo.todos.web.components
 
+import cr.edify.demo.todo.todos.model.Todo
 import cr.edify.demo.todo.web.components.Component
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.runBlocking
-import kotlinx.html.ButtonType
-import kotlinx.html.button
 import kotlinx.html.checkBoxInput
 import kotlinx.html.div
-import kotlinx.html.form
 import kotlinx.html.h1
 import kotlinx.html.hiddenInput
 import kotlinx.html.id
 import kotlinx.html.label
 import kotlinx.html.textInput
 import org.springframework.security.web.server.csrf.CsrfToken
+import java.util.Optional
 
 fun Component.todosComponent(todos: Flow<Todo>, csrfToken: CsrfToken) {
     div {
         h1 { +"My Todos" }
         div {
-            form(classes = "todos-form") {
-                attributes["hx-on::after-request"] = "this.reset()"
-                attributes["hx-target"] = "#todos"
-                attributes["hx-post"] = "/todos"
-                attributes["hx-swap"] = "beforeend"
-                attributes["hx-ext"] = "json-enc"
-                attributes["hx-headers"] = "{\"${csrfToken.headerName}\": \"${csrfToken.token}\"}"
-
+            htmxForm(
+                classes = "todos-form",
+                hxMethod = HxPost,
+                hxTarget = "#todos",
+                hxSwap = HxSwapBeforeEnd,
+                hxAfterRequest = Optional.of("this.reset()"),
+                action = "/todos",
+                csrfToken = csrfToken
+            ) {
                 div {
                     label(classes = "visually-hidden") {
                         attributes["for"] = "task"
@@ -42,7 +42,7 @@ fun Component.todosComponent(todos: Flow<Todo>, csrfToken: CsrfToken) {
                     }
                 }
                 div {
-                    button(type = ButtonType.submit, classes = "btn btn-primary") { +"Add" }
+                    submitButton("Add", ButtonBlue)
                 }
             }
         }
@@ -61,21 +61,21 @@ fun Component.editTodoComponent(todo: Todo, csrfToken: CsrfToken) {
     div(classes = "todo") {
         id = "todo-${todo.id}"
         div {
-            form(classes = "visually-hidden") {
-                attributes["hx-put"] = "/todos/${todo.id}"
-                attributes["hx-target"] = "div#todo-${todo.id}"
-                attributes["hx-swap"] = "outerHTML"
-                attributes["hx-trigger"] = "click from:input[name='cb-todo-${todo.id}']"
-                attributes["hx-headers"] = "{\"${csrfToken.headerName}\": \"${csrfToken.token}\"}"
-                attributes["hx-ext"] = "json-enc"
-
+            htmxForm(
+                classes = "visually-hidden",
+                hxMethod = HxPut,
+                hxTarget = "div#todo-${todo.id}",
+                hxTrigger = Optional.of("click from:input[name='cb-todo-${todo.id}']"),
+                action = "/todos/${todo.id}",
+                csrfToken = csrfToken
+            ) {
                 hiddenInput(name = "task") { value = todo.task }
                 hiddenInput(name = "completed") { value = (!todo.completed).toString() }
             }
             checkBoxInput(name = "cb-todo-${todo.id}") {
-                attributes["id"] = "cb-todo-${todo.id}"
+                id = "cb-todo-${todo.id}"
                 if (todo.completed) {
-                    attributes["checked"] = "true"
+                    checked = true
                 }
             }
             label(classes = if (todo.completed) "strikeout" else "") {
@@ -84,18 +84,16 @@ fun Component.editTodoComponent(todo: Todo, csrfToken: CsrfToken) {
             }
         }
         div {
-            form {
-                attributes["hx-delete"] = "/todos/${todo.id}"
-                attributes["hx-target"] = "div#todo-${todo.id}"
-                attributes["hx-swap"] = "delete"
-                attributes["hx-headers"] = "{\"${csrfToken.headerName}\": \"${csrfToken.token}\"}"
-                attributes["hx-ext"] = "json-enc"
-
-                button(classes = "btn btn-danger") {
-                    type = ButtonType.submit
-                    +"Delete"
-                }
+            htmxForm(
+                hxMethod = HxDelete,
+                hxTarget = "div#todo-${todo.id}",
+                hxSwap = HxSwapDelete,
+                action = "/todos/${todo.id}",
+                csrfToken = csrfToken
+            ) {
+                submitButton("Delete", ButtonRed)
             }
         }
     }
 }
+

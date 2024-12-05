@@ -1,4 +1,4 @@
-package cr.edify.demo.todo.todos
+package cr.edify.demo.todo.todos.model
 
 import java.util.UUID
 

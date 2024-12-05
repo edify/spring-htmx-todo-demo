@@ -1,7 +1,8 @@
-package cr.edify.demo.todo.todos
+package cr.edify.demo.todo.todos.repository
 
 import cr.edify.demo.jooq.tables.Todos.Companion.TODOS
 import cr.edify.demo.jooq.tables.records.TodosRecord
+import cr.edify.demo.todo.todos.model.Todo
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.reactive.asFlow

@@ -1,6 +1,8 @@
-package cr.edify.demo.todo.todos
+package cr.edify.demo.todo.todos.service
 
 import com.github.f4b6a3.uuid.UuidCreator
+import cr.edify.demo.todo.todos.model.Todo
+import cr.edify.demo.todo.todos.repository.TodosRepository
 import kotlinx.coroutines.flow.Flow
 import org.springframework.stereotype.Service
 import java.util.UUID

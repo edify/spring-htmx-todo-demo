@@ -2,6 +2,7 @@ package cr.edify.demo.todo.todos
 
 import com.ninjasquad.springmockk.MockkBean
 import cr.edify.demo.todo.TestcontainersConfiguration
+import cr.edify.demo.todo.todos.service.TodosService
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
