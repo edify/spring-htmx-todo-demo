@@ -24,43 +24,41 @@ import org.springframework.security.web.server.csrf.CsrfToken
 import java.util.Optional
 
 fun Component.todosComponent(todos: Flow<Todo>, csrfToken: CsrfToken) {
+    h1 { +"My Todos" }
     div {
-        h1 { +"My Todos" }
-        div {
-            htmxForm(
-                classes = "todos-form",
-                hxMethod = HxPost,
-                hxTarget = "#todos",
-                hxSwap = HxSwapBeforeEnd,
-                hxAfterRequest = Optional.of("this.reset()"),
-                action = "/todos",
-                csrfToken = csrfToken
-            ) {
-                div {
-                    label(classes = "visually-hidden") {
-                        attributes["for"] = "task"
-                        +"Task"
-                    }
-                    textInput(name = "task", classes = "new-task") {
-                        id = "task"
-                        placeholder = "Have fun!"
-                        required = true
-                    }
-                    hiddenInput(name = "completed") {
-                        value = "false"
-                    }
+        htmxForm(
+            classes = "todos-form",
+            hxMethod = HxPost,
+            hxTarget = "#todos",
+            hxSwap = HxSwapBeforeEnd,
+            hxAfterRequest = Optional.of("this.reset()"),
+            action = "/todos",
+            csrfToken = csrfToken
+        ) {
+            div {
+                label(classes = "visually-hidden") {
+                    attributes["for"] = "task"
+                    +"Task"
                 }
-                div {
-                    submitButton("Add", ButtonBlue)
+                textInput(name = "task", classes = "new-task") {
+                    id = "task"
+                    placeholder = "Have fun!"
+                    required = true
+                }
+                hiddenInput(name = "completed") {
+                    value = "false"
                 }
             }
+            div {
+                submitButton("Add", ButtonBlue)
+            }
         }
-        div(classes = "todos-list") {
-            id = "todos"
-            runBlocking {
-                todos.collect { todo ->
-                    editTodoComponent(todo, csrfToken)
-                }
+    }
+    div(classes = "todos-list") {
+        id = "todos"
+        runBlocking {
+            todos.collect { todo ->
+                editTodoComponent(todo, csrfToken)
             }
         }
     }
@@ -97,9 +95,7 @@ fun Component.editTodoComponent(todo: Todo, csrfToken: CsrfToken) {
                 hxSwap = HxSwapDelete,
                 action = "/todos/${todo.id}",
                 csrfToken = csrfToken
-            ) {
-                submitButton("Delete", ButtonRed)
-            }
+            ) { submitButton("Delete", ButtonRed) }
         }
     }
 }
