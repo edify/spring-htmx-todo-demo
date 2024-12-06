@@ -1,6 +1,5 @@
-package cr.edify.demo.todo.todos.web.components
+package cr.edify.demo.todo.web.components
 
-import cr.edify.demo.todo.web.components.Component
 import kotlinx.html.form
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

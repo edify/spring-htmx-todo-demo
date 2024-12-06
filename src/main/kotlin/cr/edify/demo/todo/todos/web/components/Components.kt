@@ -1,7 +1,16 @@
 package cr.edify.demo.todo.todos.web.components
 
 import cr.edify.demo.todo.todos.model.Todo
+import cr.edify.demo.todo.web.components.ButtonBlue
+import cr.edify.demo.todo.web.components.ButtonRed
 import cr.edify.demo.todo.web.components.Component
+import cr.edify.demo.todo.web.components.HxDelete
+import cr.edify.demo.todo.web.components.HxPost
+import cr.edify.demo.todo.web.components.HxPut
+import cr.edify.demo.todo.web.components.HxSwapBeforeEnd
+import cr.edify.demo.todo.web.components.HxSwapDelete
+import cr.edify.demo.todo.web.components.htmxForm
+import cr.edify.demo.todo.web.components.submitButton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.runBlocking
 import kotlinx.html.checkBoxInput
@@ -74,9 +83,7 @@ fun Component.editTodoComponent(todo: Todo, csrfToken: CsrfToken) {
             }
             checkBoxInput(name = "cb-todo-${todo.id}") {
                 id = "cb-todo-${todo.id}"
-                if (todo.completed) {
-                    checked = true
-                }
+                checked = todo.completed
             }
             label(classes = if (todo.completed) "strikeout" else "") {
                 attributes["for"] = "cb-todo-${todo.id}"

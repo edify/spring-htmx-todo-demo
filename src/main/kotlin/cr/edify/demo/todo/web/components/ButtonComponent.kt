@@ -1,6 +1,5 @@
-package cr.edify.demo.todo.todos.web.components
+package cr.edify.demo.todo.web.components
 
-import cr.edify.demo.todo.web.components.Component
 import kotlinx.html.ButtonType
 import kotlinx.html.button
 
@@ -10,9 +9,7 @@ data object ButtonBlue : ButtonColor("btn-primary")
 data object ButtonRed : ButtonColor("btn-danger")
 
 fun Component.submitButton(label: String, color: ButtonColor) {
-    val cssClasses = listOf("btn", color.cssClass)
-
-    button(classes = cssClasses.joinToString(" ")) {
+    button(classes = listOf("btn", color.cssClass).joinToString(" ")) {
         type = ButtonType.submit
         +label
     }
