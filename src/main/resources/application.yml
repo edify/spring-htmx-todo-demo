@@ -1,7 +1,7 @@
 spring:
   application:
     name: Spring Kotlin HTMX Todos Demo
-  datasource:
+  r2dbc:
     url: jdbc:postgresql://localhost:5432/demo
     username: demo
     password: demo
@@ -37,7 +37,3 @@ management:
 
 server:
   shutdown: graceful
-
-gg:
-  jte:
-    templateSuffix: .kte
