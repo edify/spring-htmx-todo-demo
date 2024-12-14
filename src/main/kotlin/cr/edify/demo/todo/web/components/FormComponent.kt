@@ -18,7 +18,7 @@ data object HxPost : HxMethod("hx-post")
 data object HxPut : HxMethod("hx-put")
 data object HxDelete : HxMethod("hx-delete")
 
-fun Component.htmxForm(
+fun WebComponent.htmxForm(
     classes: String = "",
     hxMethod: HxMethod = HxPost,
     hxTarget: String,
@@ -28,7 +28,7 @@ fun Component.htmxForm(
     action: String,
     headers: Map<String, String> = emptyMap(),
     csrfToken: CsrfToken,
-    children: Component.() -> Unit
+    children: WebComponent.() -> Unit
 ) {
     val hxHeaders = mutableMapOf(csrfToken.headerName to JsonPrimitive(csrfToken.token))
     hxHeaders.putAll(headers.mapValues { JsonPrimitive(it.value) })

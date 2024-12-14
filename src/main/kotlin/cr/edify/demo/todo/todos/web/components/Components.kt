@@ -3,12 +3,12 @@ package cr.edify.demo.todo.todos.web.components
 import cr.edify.demo.todo.todos.model.Todo
 import cr.edify.demo.todo.web.components.ButtonBlue
 import cr.edify.demo.todo.web.components.ButtonRed
-import cr.edify.demo.todo.web.components.Component
 import cr.edify.demo.todo.web.components.HxDelete
 import cr.edify.demo.todo.web.components.HxPost
 import cr.edify.demo.todo.web.components.HxPut
 import cr.edify.demo.todo.web.components.HxSwapBeforeEnd
 import cr.edify.demo.todo.web.components.HxSwapDelete
+import cr.edify.demo.todo.web.components.WebComponent
 import cr.edify.demo.todo.web.components.htmxForm
 import cr.edify.demo.todo.web.components.submitButton
 import kotlinx.coroutines.flow.Flow
@@ -23,7 +23,7 @@ import kotlinx.html.textInput
 import org.springframework.security.web.server.csrf.CsrfToken
 import java.util.Optional
 
-fun Component.todosComponent(todos: Flow<Todo>, csrfToken: CsrfToken) {
+fun WebComponent.todosComponent(todos: Flow<Todo>, csrfToken: CsrfToken) {
     h1 { +"My Todos" }
     div {
         htmxForm(
@@ -43,7 +43,7 @@ fun Component.todosComponent(todos: Flow<Todo>, csrfToken: CsrfToken) {
                 textInput(name = "task", classes = "new-task") {
                     id = "task"
                     placeholder = "Have fun!"
-                    required = true
+                    //required = true
                 }
                 hiddenInput(name = "completed") {
                     value = "false"
@@ -64,7 +64,7 @@ fun Component.todosComponent(todos: Flow<Todo>, csrfToken: CsrfToken) {
     }
 }
 
-fun Component.editTodoComponent(todo: Todo, csrfToken: CsrfToken) {
+fun WebComponent.editTodoComponent(todo: Todo, csrfToken: CsrfToken) {
     div(classes = "todo") {
         id = "todo-${todo.id}"
         div {

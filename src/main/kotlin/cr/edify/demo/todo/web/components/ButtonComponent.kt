@@ -8,7 +8,7 @@ sealed class ButtonColor(val cssClass: String)
 data object ButtonBlue : ButtonColor("btn-primary")
 data object ButtonRed : ButtonColor("btn-danger")
 
-fun Component.submitButton(label: String, color: ButtonColor) {
+fun WebComponent.submitButton(label: String, color: ButtonColor) {
     button(classes = listOf("btn", color.cssClass).joinToString(" ")) {
         type = ButtonType.submit
         +label

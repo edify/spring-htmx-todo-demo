@@ -11,7 +11,7 @@ import kotlinx.html.meta
 import kotlinx.html.script
 import kotlinx.html.title
 
-fun Component.appComponent(title: String = "TODOS", template: Component.() -> Unit) {
+fun WebComponent.appComponent(title: String = "TODOS", template: WebComponent.() -> Unit) {
     html {
         lang = "en"
         head {
