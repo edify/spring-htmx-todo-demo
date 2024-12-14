@@ -2,10 +2,10 @@ package cr.edify.demo.todo.todos.repository
 
 import arrow.core.raise.toEither
 import com.github.f4b6a3.uuid.UuidCreator
-import cr.edify.demo.jooq.tables.records.TodosRecord
 import cr.edify.demo.todo.errors.IntegrityConstraintViolationError
 import cr.edify.demo.todo.errors.UnknownDataAccessError
 import cr.edify.demo.todo.todos.model.Todo
+import cr.edify.demo.todo.todos.model.toRecord
 import io.kotest.assertions.arrow.core.shouldBeLeft
 import io.kotest.assertions.arrow.core.shouldBeRight
 import io.kotest.core.spec.style.FunSpec
@@ -47,7 +47,7 @@ class TodosRepositoryTest : FunSpec({
         test("saving a todo without errors should return the same todo") {
             val repository = withMockDataProvider { context ->
                 assertInsertQueryAndBindings(context)
-                arrayOf(MockResult(TodosRecord(todo.id, todo.task, todo.completed)))
+                arrayOf(MockResult(todo.toRecord()))
             }
 
             repository.save(todo).toEither().shouldBeRight(todo)

@@ -4,12 +4,12 @@ import arrow.core.raise.Effect
 import arrow.core.raise.catch
 import arrow.core.raise.effect
 import cr.edify.demo.jooq.tables.Todos.Companion.TODOS
-import cr.edify.demo.jooq.tables.records.TodosRecord
 import cr.edify.demo.todo.errors.DataAccessError
 import cr.edify.demo.todo.errors.IntegrityConstraintViolationError
 import cr.edify.demo.todo.errors.NotFoundError
 import cr.edify.demo.todo.errors.UnknownDataAccessError
 import cr.edify.demo.todo.todos.model.Todo
+import cr.edify.demo.todo.todos.model.toRecord
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.reactive.asFlow
@@ -25,7 +25,7 @@ class TodosRepositoryImpl(private val jooq: DSLContext) : TodosRepository {
     override suspend fun save(todo: Todo): Effect<DataAccessError, Todo> {
         return effect {
             catch({
-                jooq.insertInto(TODOS).set(TodosRecord(todo.id, todo.task, todo.completed))
+                jooq.insertInto(TODOS).set(todo.toRecord())
                     .returning().awaitSingle().into(Todo::class.java)
             }) { t: Throwable ->
                 when (t) {
@@ -64,7 +64,7 @@ class TodosRepositoryImpl(private val jooq: DSLContext) : TodosRepository {
     override suspend fun update(todo: Todo): Effect<DataAccessError, Todo> {
         return effect {
             catch({
-                jooq.update(TODOS).set(TodosRecord(todo.id, todo.task, todo.completed))
+                jooq.update(TODOS).set(todo.toRecord())
                     .where(TODOS.ID.eq(todo.id)).returning().awaitSingle().into(Todo::class.java)
             }) { t: Throwable ->
                 when (t) {
