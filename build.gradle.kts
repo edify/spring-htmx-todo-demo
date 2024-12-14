@@ -46,6 +46,8 @@ dependencies {
     implementation("org.jooq:jooq-kotlin")
     implementation("org.jooq:jooq-kotlin-coroutines:${dependencyManagement.importedProperties["jooq.version"]}")
     implementation("com.github.f4b6a3:uuid-creator:6.0.0")
+    implementation("io.arrow-kt:arrow-core:1.2.4")
+    implementation("io.arrow-kt:arrow-fx-coroutines:1.2.4")
 
     testAndDevelopmentOnly("org.springframework.boot:spring-boot-devtools")
 
@@ -63,6 +65,9 @@ dependencies {
     testImplementation("org.testcontainers:r2dbc")
     testImplementation("io.mockk:mockk:1.13.13")
     testImplementation("com.ninja-squad:springmockk:4.0.2")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test")
+    testImplementation("io.kotest:kotest-runner-junit5:5.9.1")
+    testImplementation("io.kotest.extensions:kotest-assertions-arrow:1.4.0")
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
