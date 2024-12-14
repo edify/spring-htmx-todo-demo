@@ -8,4 +8,4 @@ data object EmptyTask : ValidationError()
 sealed class DataAccessError : Error
 data class IntegrityConstraintViolationError(val cause: Throwable) : DataAccessError()
 data class UnknownDataAccessError(val cause: Throwable) : DataAccessError()
-data object NotFoundError: DataAccessError()
+data object NotFoundError : DataAccessError()
