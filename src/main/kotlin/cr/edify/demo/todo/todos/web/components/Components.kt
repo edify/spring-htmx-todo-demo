@@ -9,8 +9,8 @@ import cr.edify.demo.todo.web.components.HxPut
 import cr.edify.demo.todo.web.components.HxSwapBeforeEnd
 import cr.edify.demo.todo.web.components.HxSwapDelete
 import cr.edify.demo.todo.web.components.WebComponent
+import cr.edify.demo.todo.web.components.btn
 import cr.edify.demo.todo.web.components.htmxForm
-import cr.edify.demo.todo.web.components.submitButton
 import kotlinx.coroutines.runBlocking
 import kotlinx.html.checkBoxInput
 import kotlinx.html.div
@@ -49,7 +49,7 @@ fun WebComponent.todosComponent(todos: List<Todo>, csrfToken: CsrfToken) {
                 }
             }
             div {
-                submitButton("Add", ButtonBlue)
+                btn("Add", ButtonBlue)
             }
         }
     }
@@ -92,7 +92,7 @@ fun WebComponent.editTodoComponent(todo: Todo, csrfToken: CsrfToken) {
                 hxSwap = HxSwapDelete,
                 action = "/todos/${todo.id}",
                 csrfToken = csrfToken
-            ) { submitButton("Delete", ButtonRed) }
+            ) { btn("Delete", ButtonRed) }
         }
     }
 }

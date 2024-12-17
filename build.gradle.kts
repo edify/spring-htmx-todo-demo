@@ -68,7 +68,9 @@ dependencies {
     testImplementation("com.ninja-squad:springmockk:4.0.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test")
     testImplementation("io.kotest:kotest-runner-junit5:5.9.1")
+    testImplementation("io.kotest:kotest-framework-datatest:5.9.1")
     testImplementation("io.kotest.extensions:kotest-assertions-arrow:1.4.0")
+    testImplementation("it.skrape:skrapeit:1.2.2")
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
