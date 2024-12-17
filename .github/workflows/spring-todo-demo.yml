@@ -16,8 +16,6 @@ jobs:
 
       - run: echo -n "${{ secrets.APPLICATION_LOCAL }}" | base64 -d > src/main/resources/application-local.yml
 
-      - run: cat src/main/resources/application-local.yml
-
       - name: Tests
         run: ./gradlew clean test --no-daemon
 
