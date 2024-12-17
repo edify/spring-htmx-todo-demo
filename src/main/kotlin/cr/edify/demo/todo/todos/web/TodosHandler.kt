@@ -6,7 +6,6 @@ import cr.edify.demo.todo.todos.service.TodosService
 import cr.edify.demo.todo.todos.web.components.editTodoComponent
 import cr.edify.demo.todo.todos.web.components.todosComponent
 import cr.edify.demo.todo.web.AbstractHandler
-import kotlinx.coroutines.flow.Flow
 import org.springframework.context.annotation.Bean
 import org.springframework.http.MediaType.APPLICATION_JSON
 import org.springframework.stereotype.Component
@@ -36,7 +35,7 @@ class TodosHandler(private val todosService: TodosService) : AbstractHandler() {
     }
 
     suspend fun all(req: ServerRequest): ServerResponse {
-        return todosService.findAll().fold(::handleError) { todos: Flow<Todo> ->
+        return todosService.findAll().fold(::handleError) { todos: List<Todo> ->
             withCsrfToken(req) { csrfToken ->
                 respondHtml { todosComponent(todos, csrfToken) }
             }

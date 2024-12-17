@@ -10,6 +10,7 @@ plugins {
     id("io.spring.dependency-management") version "1.1.6"
     id("org.flywaydb.flyway") version "11.0.0"
     id("org.jooq.jooq-codegen-gradle") version "3.19.15"
+    id("org.jetbrains.kotlinx.kover") version "0.9.0"
 }
 
 group = "cr.edify.demo"
@@ -82,6 +83,10 @@ kotlin {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+}
+
+tasks.test {
+    finalizedBy(tasks.koverHtmlReport)
 }
 
 val databaseContainer = createDatabaseContainer()

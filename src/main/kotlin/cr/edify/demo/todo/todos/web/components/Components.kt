@@ -11,7 +11,6 @@ import cr.edify.demo.todo.web.components.HxSwapDelete
 import cr.edify.demo.todo.web.components.WebComponent
 import cr.edify.demo.todo.web.components.htmxForm
 import cr.edify.demo.todo.web.components.submitButton
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.runBlocking
 import kotlinx.html.checkBoxInput
 import kotlinx.html.div
@@ -23,7 +22,7 @@ import kotlinx.html.textInput
 import org.springframework.security.web.server.csrf.CsrfToken
 import java.util.Optional
 
-fun WebComponent.todosComponent(todos: Flow<Todo>, csrfToken: CsrfToken) {
+fun WebComponent.todosComponent(todos: List<Todo>, csrfToken: CsrfToken) {
     h1 { +"My Todos" }
     div {
         htmxForm(
@@ -57,9 +56,7 @@ fun WebComponent.todosComponent(todos: Flow<Todo>, csrfToken: CsrfToken) {
     div(classes = "todos-list") {
         id = "todos"
         runBlocking {
-            todos.collect { todo ->
-                editTodoComponent(todo, csrfToken)
-            }
+            todos.forEach { todo -> editTodoComponent(todo, csrfToken) }
         }
     }
 }

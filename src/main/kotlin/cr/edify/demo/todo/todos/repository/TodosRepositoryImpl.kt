@@ -10,8 +10,8 @@ import cr.edify.demo.todo.errors.NotFoundError
 import cr.edify.demo.todo.errors.UnknownDataAccessError
 import cr.edify.demo.todo.todos.model.Todo
 import cr.edify.demo.todo.todos.model.toRecord
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.reactive.asFlow
 import kotlinx.coroutines.reactive.awaitSingle
 import org.jooq.DSLContext
@@ -36,20 +36,22 @@ class TodosRepositoryImpl(private val jooq: DSLContext) : TodosRepository {
         }
     }
 
-    override fun findAll(): Effect<DataAccessError, Flow<Todo>> {
+    override suspend fun findAll(): Effect<DataAccessError, List<Todo>> {
         return effect {
             catch({
-                jooq.select(TODOS).from(TODOS)
-                    .orderBy(TODOS.CREATED_AT.asc()).asFlow()
+                jooq.selectFrom(TODOS)
+                    .orderBy(TODOS.CREATED_AT.asc())
+                    .asFlow()
                     .map { it.into(Todo::class.java) }
+                    .toList()
             }) { t: Throwable -> raise(UnknownDataAccessError(t)) }
         }
     }
 
-    override suspend fun delete(id: UUID): Effect<DataAccessError, Unit> {
+    override suspend fun delete(id: UUID): Effect<DataAccessError, UUID> {
         return effect {
             catch({
-                jooq.delete(TODOS).where(TODOS.ID.eq(id)).returning().awaitSingle()
+                jooq.delete(TODOS).where(TODOS.ID.eq(id)).returning(TODOS.ID).awaitSingle().id
             }) { t: Throwable ->
                 when (t) {
                     is NoSuchElementException -> raise(NotFoundError)

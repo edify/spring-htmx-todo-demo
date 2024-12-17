@@ -8,7 +8,6 @@ import cr.edify.demo.todo.errors.EmptyTask
 import cr.edify.demo.todo.errors.Error
 import cr.edify.demo.todo.todos.model.Todo
 import cr.edify.demo.todo.todos.repository.TodosRepository
-import kotlinx.coroutines.flow.Flow
 import org.springframework.stereotype.Service
 import java.util.UUID
 
@@ -28,11 +27,11 @@ class TodosServiceImpl(private val todosRepository: TodosRepository) : TodosServ
         }
     }
 
-    override suspend fun delete(id: UUID): Effect<Error, Unit> {
+    override suspend fun delete(id: UUID): Effect<Error, UUID> {
         return todosRepository.delete(id)
     }
 
-    override fun findAll(): Effect<Error, Flow<Todo>> {
+    override suspend fun findAll(): Effect<Error, List<Todo>> {
         return todosRepository.findAll()
     }
 }
