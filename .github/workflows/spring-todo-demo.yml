@@ -14,16 +14,12 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
+      - run: echo -n "${{ secrets.APPLICATION_LOCAL }}" | base64 -d > src/main/resources/application-local.yml
+
+      - run: cat src/main/resources/application-local.yml
+
       - name: Tests
         run: ./gradlew clean test --no-daemon
-
-      - name: Test Report
-        uses: dorny/test-reporter@v1
-        if: success() || failure()
-        with:
-          name: JUnit Tests
-          path: build/test-results/test/*.xml
-          reporter: java-junit
 
       - uses: actions/upload-artifact@v4
         with:
