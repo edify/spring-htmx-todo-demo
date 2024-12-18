@@ -150,7 +150,7 @@ tasks.named("compileKotlin") {
 }
 
 fun createDatabaseContainer(): PostgreSQLContainer<*> {
-    val container = PostgreSQLContainer("postgres:17.2").withImagePullPolicy(PullPolicy.alwaysPull())
+    val container = PostgreSQLContainer("postgres:17.2-alpine").withImagePullPolicy(PullPolicy.alwaysPull())
     container.start()
     return container
 }

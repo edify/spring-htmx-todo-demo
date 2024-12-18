@@ -13,7 +13,7 @@ class TestcontainersConfiguration {
     @Bean
     @ServiceConnection
     fun postgresContainer(): PostgreSQLContainer<*> {
-        return PostgreSQLContainer(DockerImageName.parse("postgres:17.2"))
+        return PostgreSQLContainer(DockerImageName.parse("postgres:17.2-alpine"))
             .withReuse(true)
             .withCreateContainerCmdModifier { cmd -> cmd.withHostName("spring-todo-postgresql") }
     }
@@ -21,7 +21,7 @@ class TestcontainersConfiguration {
     @Bean
     @ServiceConnection(name = "redis")
     fun redisContainer(): GenericContainer<*> {
-        return GenericContainer(DockerImageName.parse("redis:7.4.1"))
+        return GenericContainer(DockerImageName.parse("redis:7.4.1-alpine"))
             .withExposedPorts(6379)
             .withReuse(true)
             .withCreateContainerCmdModifier { cmd -> cmd.withHostName("spring-todo-redis") }
