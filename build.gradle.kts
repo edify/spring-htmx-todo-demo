@@ -11,6 +11,7 @@ plugins {
     id("org.flywaydb.flyway") version "11.0.0"
     id("org.jooq.jooq-codegen-gradle") version "3.19.15"
     id("org.jetbrains.kotlinx.kover") version "0.9.0"
+    id("com.adarshr.test-logger") version "4.0.0"
 }
 
 group = "cr.edify.demo"
