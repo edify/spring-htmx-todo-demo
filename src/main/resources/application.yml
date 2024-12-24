@@ -1,6 +1,6 @@
 spring:
   application:
-    name: Spring Kotlin HTMX Todos Demo
+    name: spring-todo-demo
   r2dbc:
     url: jdbc:postgresql://localhost:5432/demo
     username: demo
@@ -25,11 +25,20 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,prometheus
+        include: health,prometheus,info
   endpoint:
     health:
       probes:
         enabled: true
+  info:
+    java:
+      enabled: true
+    os:
+      enabled: true
+    process:
+      enabled: true
 
 server:
   shutdown: graceful
+
+

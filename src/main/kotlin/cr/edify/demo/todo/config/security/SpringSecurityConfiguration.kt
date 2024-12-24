@@ -15,6 +15,7 @@ class SpringSecurityConfiguration {
     fun filterChain(http: ServerHttpSecurity): SecurityWebFilterChain {
         return http {
             authorizeExchange {
+                authorize("/actuator/info", permitAll)
                 authorize("/actuator/health", permitAll)
                 authorize("/actuator/health/*", permitAll)
                 authorize("/actuator/prometheus", permitAll)

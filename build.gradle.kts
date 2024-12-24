@@ -3,11 +3,11 @@ import org.testcontainers.containers.PostgreSQLContainer
 import org.testcontainers.images.PullPolicy
 
 plugins {
-    kotlin("jvm") version "1.9.25"
-    kotlin("plugin.spring") version "1.9.25"
-    kotlin("plugin.serialization") version "1.9.25"
-    id("org.springframework.boot") version "3.4.0"
-    id("io.spring.dependency-management") version "1.1.6"
+    kotlin("jvm") version "2.1.0"
+    kotlin("plugin.spring") version "2.1.0"
+    kotlin("plugin.serialization") version "2.1.0"
+    id("org.springframework.boot") version "3.4.1"
+    id("io.spring.dependency-management") version "1.1.7"
     id("org.flywaydb.flyway") version "11.0.0"
     id("org.jooq.jooq-codegen-gradle") version "3.19.15"
     id("org.jetbrains.kotlinx.kover") version "0.9.0"
@@ -26,6 +26,10 @@ java {
 repositories {
     mavenCentral()
 }
+
+extra["kotlin.version"] = "2.1.0"
+extra["kotlin-coroutines.version"] = "1.10.1"
+extra["kotlin-serialization.version"] = "1.7.0"
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-actuator")
