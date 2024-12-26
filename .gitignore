@@ -41,4 +41,14 @@ out/
 
 ### Kotlin ###
 .kotlin
+
+### Spring local profile ###
 application-local.yml
+
+### Direnv ###
+.envrc
+
+### Terraform ###
+.terraform
+plan.out
+*.tfstate*
