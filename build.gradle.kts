@@ -1,4 +1,5 @@
 import org.gradle.api.tasks.PathSensitivity.RELATIVE
+import org.springframework.boot.gradle.tasks.bundling.BootBuildImage
 import org.testcontainers.containers.PostgreSQLContainer
 import org.testcontainers.images.PullPolicy
 
@@ -92,11 +93,21 @@ kotlin {
     }
 }
 
-tasks.withType<Test> {
-    useJUnitPlatform()
+tasks.named<BootBuildImage>("bootBuildImage") {
+    buildpacks.set(
+        listOf(
+            "paketo-buildpacks/ca-certificates@3.9.0",
+            "gcr.io/paketo-buildpacks/adoptium:12.0.0",
+            "paketo-buildpacks/syft@2.6.1",
+            "paketo-buildpacks/executable-jar@6.12.0",
+            "paketo-buildpacks/dist-zip@5.9.0",
+            "paketo-buildpacks/spring-boot@5.32.0"
+        )
+    )
 }
 
-tasks.test {
+tasks.withType<Test> {
+    useJUnitPlatform()
     finalizedBy(tasks.koverHtmlReport)
 }
 
