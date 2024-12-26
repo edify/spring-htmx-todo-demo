@@ -24,6 +24,8 @@ spring:
   session:
     redis:
       namespace: spring:todo-demo
+  config:
+    import: "optional:configserver:"
 
 management:
   endpoints:
