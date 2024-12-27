@@ -103,9 +103,11 @@ tasks.named<BootBuildImage>("bootBuildImage") {
             "paketo-buildpacks/syft@2.6.1",
             "paketo-buildpacks/executable-jar@6.12.0",
             "paketo-buildpacks/dist-zip@5.9.0",
-            "paketo-buildpacks/spring-boot@5.32.0"
+            "paketo-buildpacks/spring-boot@5.32.0",
+            "gcr.io/paketo-buildpacks/health-checker:2.6.0"
         )
     )
+    environment.put("BP_HEALTH_CHECKER_ENABLED", "true")
 }
 
 tasks.withType<Test> {
