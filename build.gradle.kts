@@ -31,11 +31,12 @@ repositories {
 extra["kotlin.version"] = "2.1.0"
 extra["kotlin-coroutines.version"] = "1.10.1"
 extra["kotlin-serialization.version"] = "1.7.0"
-val springCloudVersion by extra { "2024.0.0" }
 
 dependencies {
-    implementation(platform("org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"))
+    implementation(platform("org.springframework.cloud:spring-cloud-dependencies:2024.0.0"))
     implementation(platform("io.arrow-kt:arrow-stack:1.2.4"))
+    implementation(platform("io.awspring.cloud:spring-cloud-aws-dependencies:3.0.0"))
+
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springframework.boot:spring-boot-starter-jooq")
     implementation("org.springframework.boot:spring-boot-starter-oauth2-client")
@@ -46,6 +47,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-redis-reactive")
     implementation("org.springframework.cloud:spring-cloud-starter-config")
     implementation("org.springframework:spring-r2dbc")
+    implementation("io.awspring.cloud:spring-cloud-aws-starter-secrets-manager")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("org.jetbrains.kotlinx:kotlinx-html-jvm:0.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json")
