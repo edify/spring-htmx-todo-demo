@@ -2,7 +2,7 @@ spring:
   application:
     name: spring-todo-demo
   r2dbc:
-    url: jdbc:postgresql://localhost:5432/demo
+    url: r2dbc:postgresql://localhost:5432/demo
     username: demo
     password: demo
   security:
