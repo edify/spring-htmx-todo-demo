@@ -8,4 +8,4 @@ spring:
   config:
     import:
       - "configserver:http://config-server:8888"
-      - "optional:aws-secretsmanager:rds!db-91b00cab-b1ad-4c33-9aee-01ac95209bb7?prefix=rds."
+      - "optional:aws-secretsmanager:${rds.secret}?prefix=rds."
