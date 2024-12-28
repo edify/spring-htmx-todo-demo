@@ -11,7 +11,6 @@ plugins {
     id("org.flywaydb.flyway") version "11.0.0"
     id("org.jooq.jooq-codegen-gradle") version "3.19.15"
     id("org.jetbrains.kotlinx.kover") version "0.9.0"
-    id("de.undercouch.download") version "5.6.0"
 }
 
 group = "cr.edify.demo"
@@ -94,24 +93,7 @@ kotlin {
     }
 }
 
-tasks.register("rdsCertificate") {
-    doLast {
-        val bindingDir = layout.buildDirectory.dir("buildpacks/bindings/rds-ca-cert")
-        mkdir(bindingDir)
-        download.run {
-            src("https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem")
-            dest(bindingDir)
-            overwrite(false)
-        }
-        val bindingTypeFile = bindingDir.map { it.file("type").asFile }.get()
-        bindingTypeFile.createNewFile()
-        bindingTypeFile.writeText("ca-certificates")
-    }
-}
-
 tasks.named<BootBuildImage>("bootBuildImage") {
-    dependsOn("rdsCertificate")
-
     buildpacks.set(
         listOf(
             "paketo-buildpacks/ca-certificates@3.9.0",
@@ -124,10 +106,7 @@ tasks.named<BootBuildImage>("bootBuildImage") {
         )
     )
 
-    val bindingDir = layout.buildDirectory.dir("buildpacks/bindings/rds-ca-cert").get().asFile.absolutePath
-    bindings.add("${bindingDir}:/platform/bindings/rds-ca-cert")
     environment.put("BP_HEALTH_CHECKER_ENABLED", "true")
-    environment.put("BP_EMBED_CERTS", "true")
 }
 
 tasks.withType<Test> {
