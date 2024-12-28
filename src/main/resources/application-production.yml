@@ -7,4 +7,5 @@ spring:
     password: ${rds.password}
   config:
     import:
-      - "configserver:http://config-server:8888"
+      - "configserver:http://localhost:8888"
+      - "aws-secretsmanager:${config.rds.secret}?prefix=rds"
