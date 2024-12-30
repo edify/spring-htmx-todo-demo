@@ -10,8 +10,10 @@ permissions:
 
 jobs:
   Tests:
+    name: Production
     uses: ./.github/workflows/test.yml
   Build:
+    name: Production
     needs: Tests
     uses: ./.github/workflows/_build.yml
     with:
