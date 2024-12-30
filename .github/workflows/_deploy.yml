@@ -1,0 +1,43 @@
+on:
+  workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
+      aws-region:
+        required: true
+        type: string
+      aws-assume-role:
+        required: true
+        type: string
+      image-name:
+        required: true
+        type: string
+
+jobs:
+  Deploy:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ inputs.aws-assume-role }}
+          aws-region: ${{ inputs.aws-region }}
+
+      - name: Fill in the new image ID in the Amazon ECS task definition
+        id: task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: ecs/${{ inputs.environment }}-task-definition.json
+          container-name: todo-app
+          image: ${{ inputs.image-name }}
+
+      - name: Deploy Amazon ECS task definition
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.task-def.outputs.task-definition }}
+          service: todo-app
+          cluster: demo
+          wait-for-service-stability: true
