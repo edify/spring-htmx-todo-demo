@@ -2,10 +2,6 @@ on:
   push:
     branches:
       - main
-env:
-  IMAGE_NAME: "459372051298.dkr.ecr.us-east-1.amazonaws.com/${{ github.repository }}:${{ github.sha }}"
-  AWS_REGION: us-east-1
-  AWS_ROLE: arn:aws:iam::459372051298:role/github-actions
 
 jobs:
   Test:
@@ -13,13 +9,13 @@ jobs:
   Build:
     uses: ./.github/workflows/_build.yml
     with:
-      aws-region: ${{ env.AWS_REGION }}
-      aws-assume-role: ${{ env.AWS_ROLE }}
-      image-name: ${{ env.IMAGE_NAME }}
+      aws-region: us-east-1
+      aws-assume-role: arn:aws:iam::459372051298:role/github-actions
+      image-name: "459372051298.dkr.ecr.us-east-1.amazonaws.com/${{ github.repository }}:${{ github.sha }}"
   Deploy:
     uses: ./.github/workflows/_deploy.yml
     with:
-      aws-region: ${{ env.AWS_REGION }}
-      aws-assume-role: ${{ env.AWS_ROLE }}
       environment: production
-      image-name: ${{ env.IMAGE_NAME }}
+      aws-region: us-east-1
+      aws-assume-role: arn:aws:iam::459372051298:role/github-actions
+      image-name: "459372051298.dkr.ecr.us-east-1.amazonaws.com/${{ github.repository }}:${{ github.sha }}"
