@@ -16,7 +16,7 @@ import org.springframework.test.web.reactive.server.WebTestClient
 
 @SpringBootTest
 @Import(TestcontainersConfiguration::class)
-@ActiveProfiles("local")
+@ActiveProfiles("test")
 class TodosControllerTests {
 
     @MockkBean
