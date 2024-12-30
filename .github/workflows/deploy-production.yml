@@ -9,15 +9,18 @@ permissions:
   id-token: write
 
 jobs:
-  Test:
+  Tests:
     uses: ./.github/workflows/test.yml
   Build:
+    needs: Tests
     uses: ./.github/workflows/_build.yml
     with:
       aws-region: us-east-1
       aws-assume-role: arn:aws:iam::459372051298:role/github-actions
       image-name: "459372051298.dkr.ecr.us-east-1.amazonaws.com/${{ github.repository }}:${{ github.sha }}"
   Deploy:
+    name: Production
+    needs: Build
     uses: ./.github/workflows/_deploy.yml
     with:
       environment: production
