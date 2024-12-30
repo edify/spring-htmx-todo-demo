@@ -14,6 +14,7 @@ spring:
               - openid
               - email
               - profile
+# This needs to be overridden in each environment
 #            client-id: xxxx
 #            client-secret: xxxx
 #        provider:

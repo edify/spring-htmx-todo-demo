@@ -1,0 +1,18 @@
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          auth0:
+            client-id: "test"
+            client-secret: "test"
+            scope:
+              - profile
+              - email
+              - openid
+            authorization-grant-type: code
+        provider:
+          auth0:
+            authorization-uri: https://test.com/auth
+            token-uri: https://test.com/token
+

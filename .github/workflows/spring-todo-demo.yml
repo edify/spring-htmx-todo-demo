@@ -23,8 +23,6 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
-      - run: echo -n "${{ secrets.APPLICATION_LOCAL }}" | base64 -d > src/main/resources/application-local.yml
-
       - name: Run Tests
         run: ./gradlew clean test --no-daemon
 
