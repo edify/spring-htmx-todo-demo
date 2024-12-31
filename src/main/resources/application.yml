@@ -5,6 +5,8 @@ spring:
     url: r2dbc:postgresql://localhost:5432/todo
     username: todo
     password: todo
+    pool:
+      enabled: true
   security:
     oauth2:
       client:
