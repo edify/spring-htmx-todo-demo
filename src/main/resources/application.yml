@@ -1,10 +1,10 @@
 spring:
   application:
-    name: spring-todo-demo
+    name: todo
   r2dbc:
-    url: r2dbc:postgresql://localhost:5432/demo
-    username: demo
-    password: demo
+    url: r2dbc:postgresql://localhost:5432/todo
+    username: todo
+    password: todo
   security:
     oauth2:
       client:
@@ -24,7 +24,7 @@ spring:
     sql-dialect: postgres
   session:
     redis:
-      namespace: spring:todo-demo
+      namespace: spring:todo
   config:
     import: "optional:configserver:"
 
