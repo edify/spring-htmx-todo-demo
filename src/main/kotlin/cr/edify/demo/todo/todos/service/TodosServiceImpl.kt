@@ -8,8 +8,11 @@ import cr.edify.demo.todo.errors.EmptyTask
 import cr.edify.demo.todo.errors.Error
 import cr.edify.demo.todo.todos.model.Todo
 import cr.edify.demo.todo.todos.repository.TodosRepository
+import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.stereotype.Service
 import java.util.UUID
+
+private val logger = KotlinLogging.logger {}
 
 @Service
 class TodosServiceImpl(private val todosRepository: TodosRepository) : TodosService {
@@ -32,6 +35,7 @@ class TodosServiceImpl(private val todosRepository: TodosRepository) : TodosServ
     }
 
     override suspend fun findAll(): Effect<Error, List<Todo>> {
+        logger.info { "Call findAll service method" }
         return todosRepository.findAll()
     }
 }

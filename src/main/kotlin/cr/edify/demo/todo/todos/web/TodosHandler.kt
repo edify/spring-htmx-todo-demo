@@ -6,6 +6,9 @@ import cr.edify.demo.todo.todos.service.TodosService
 import cr.edify.demo.todo.todos.web.components.editTodoComponent
 import cr.edify.demo.todo.todos.web.components.todosComponent
 import cr.edify.demo.todo.web.AbstractHandler
+import io.github.oshai.kotlinlogging.KotlinLogging
+import io.micrometer.core.instrument.kotlin.asContextElement
+import io.micrometer.observation.ObservationRegistry
 import org.springframework.context.annotation.Bean
 import org.springframework.http.MediaType.APPLICATION_JSON
 import org.springframework.stereotype.Component
@@ -17,10 +20,13 @@ import org.springframework.web.reactive.function.server.coRouter
 import java.net.URI
 import java.util.UUID
 
+private val logger = KotlinLogging.logger {}
+
 @Component
-class TodosHandler(private val todosService: TodosService) : AbstractHandler() {
+class TodosHandler(private val todosService: TodosService, private val observationRegistry: ObservationRegistry) : AbstractHandler() {
     @Bean
     fun router() = coRouter {
+        context { observationRegistry.asContextElement() }
         GET("/", ::index)
         GET("/todos", ::all)
         accept(APPLICATION_JSON).nest {

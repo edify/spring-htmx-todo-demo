@@ -13,11 +13,12 @@ import cr.edify.demo.todo.todos.model.toRecord
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.reactive.asFlow
-import kotlinx.coroutines.reactive.awaitSingle
+import kotlinx.coroutines.reactor.awaitSingle
 import org.jooq.DSLContext
 import org.jooq.exception.IntegrityConstraintViolationException
 import org.jooq.exception.NoDataFoundException
 import org.springframework.stereotype.Repository
+import reactor.kotlin.core.publisher.toMono
 import java.util.UUID
 
 @Repository
@@ -26,7 +27,7 @@ class TodosRepositoryImpl(private val jooq: DSLContext) : TodosRepository {
         return effect {
             catch({
                 jooq.insertInto(TODOS).set(todo.toRecord())
-                    .returning().awaitSingle().into(Todo::class.java)
+                    .returning().toMono().awaitSingle().into(Todo::class.java)
             }) { t: Throwable ->
                 when (t) {
                     is IntegrityConstraintViolationException -> raise(IntegrityConstraintViolationError(t))
@@ -51,7 +52,7 @@ class TodosRepositoryImpl(private val jooq: DSLContext) : TodosRepository {
     override suspend fun delete(id: UUID): Effect<DataAccessError, UUID> {
         return effect {
             catch({
-                jooq.delete(TODOS).where(TODOS.ID.eq(id)).returning(TODOS.ID).awaitSingle().id
+                jooq.delete(TODOS).where(TODOS.ID.eq(id)).returning(TODOS.ID).toMono().awaitSingle().id
             }) { t: Throwable ->
                 when (t) {
                     is NoSuchElementException -> raise(NotFoundError)
@@ -67,7 +68,7 @@ class TodosRepositoryImpl(private val jooq: DSLContext) : TodosRepository {
         return effect {
             catch({
                 jooq.update(TODOS).set(todo.toRecord())
-                    .where(TODOS.ID.eq(todo.id)).returning().awaitSingle().into(Todo::class.java)
+                    .where(TODOS.ID.eq(todo.id)).returning().toMono().awaitSingle().into(Todo::class.java)
             }) { t: Throwable ->
                 when (t) {
                     is IntegrityConstraintViolationException -> raise(IntegrityConstraintViolationError(t))

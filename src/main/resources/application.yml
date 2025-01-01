@@ -1,12 +1,12 @@
 spring:
   application:
     name: todo
+  reactor:
+    context-propagation: auto
   r2dbc:
     url: r2dbc:postgresql://localhost:5432/todo
     username: todo
     password: todo
-    pool:
-      enabled: true
   security:
     oauth2:
       client:
@@ -16,12 +16,12 @@ spring:
               - openid
               - email
               - profile
-# This needs to be overridden in each environment
-#            client-id: xxxx
-#            client-secret: xxxx
-#        provider:
-#          auth0:
-#            issuer-uri: https://AUTH0_TENANT.us.auth0.com/
+  # This needs to be overridden in each environment
+  #            client-id: xxxx
+  #            client-secret: xxxx
+  #        provider:
+  #          auth0:
+  #            issuer-uri: https://AUTH0_TENANT.us.auth0.com/
   jooq:
     sql-dialect: postgres
   session:
@@ -34,7 +34,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,prometheus,info
+        include: health,info
   endpoint:
     health:
       probes:
@@ -49,5 +49,3 @@ management:
 
 server:
   shutdown: graceful
-
-

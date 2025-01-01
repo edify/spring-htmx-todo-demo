@@ -5,6 +5,7 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.springframework.context.annotation.Bean
 import org.testcontainers.containers.GenericContainer
 import org.testcontainers.containers.PostgreSQLContainer
+import org.testcontainers.grafana.LgtmStackContainer
 import org.testcontainers.utility.DockerImageName
 
 @TestConfiguration(proxyBeanMethods = false)
@@ -25,5 +26,13 @@ class TestcontainersConfiguration {
             .withExposedPorts(6379)
             .withReuse(true)
             .withCreateContainerCmdModifier { cmd -> cmd.withHostName("spring-todo-redis") }
+    }
+
+    @Bean
+    @ServiceConnection
+    fun otlpContainer(): LgtmStackContainer {
+        return LgtmStackContainer("grafana/otel-lgtm:0.8.1")
+            .withReuse(true)
+            .withCreateContainerCmdModifier { cmd -> cmd.withHostName("spring-todo-grafana") }
     }
 }
