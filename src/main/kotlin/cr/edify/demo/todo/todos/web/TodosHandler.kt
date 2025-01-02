@@ -9,8 +9,6 @@ import cr.edify.demo.todo.web.AbstractHandler
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.micrometer.core.instrument.kotlin.asContextElement
 import io.micrometer.observation.ObservationRegistry
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.toList
 import org.springframework.context.annotation.Bean
 import org.springframework.http.MediaType.APPLICATION_JSON
 import org.springframework.stereotype.Component

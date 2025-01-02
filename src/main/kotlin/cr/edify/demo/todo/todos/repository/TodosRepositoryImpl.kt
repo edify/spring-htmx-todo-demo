@@ -11,8 +11,6 @@ import cr.edify.demo.todo.errors.UnknownDataAccessError
 import cr.edify.demo.todo.repository.BaseRepository
 import cr.edify.demo.todo.todos.model.Todo
 import cr.edify.demo.todo.todos.model.toRecord
-import io.r2dbc.spi.ConnectionFactory
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.reactive.asFlow
 import org.jooq.DSLContext

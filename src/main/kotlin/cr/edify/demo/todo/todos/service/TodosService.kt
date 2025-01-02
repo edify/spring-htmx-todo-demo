@@ -3,7 +3,6 @@ package cr.edify.demo.todo.todos.service
 import arrow.core.raise.Effect
 import cr.edify.demo.todo.errors.Error
 import cr.edify.demo.todo.todos.model.Todo
-import kotlinx.coroutines.flow.Flow
 import java.util.UUID
 
 interface TodosService {
