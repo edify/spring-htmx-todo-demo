@@ -19,6 +19,8 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import io.mockk.slot
+import kotlinx.coroutines.flow.asFlow
+import kotlinx.coroutines.flow.toList
 import java.util.UUID
 
 class TodoServiceTest : FunSpec({
@@ -33,7 +35,7 @@ class TodoServiceTest : FunSpec({
     context("create") {
         test("saving a valid todo should return the created todo") {
             val todoSlot = slot<Todo>()
-            coEvery { repository.save(capture(todoSlot)) } returns effect { todoSlot.captured }
+            coEvery { repository.save(capture(todoSlot)) } returns effect { 1 }
 
             val result = service.create("task")
 
@@ -63,7 +65,7 @@ class TodoServiceTest : FunSpec({
 
     context("update") {
         test("updating a valid todo should return the created todo") {
-            coEvery { repository.update(todo) } returns effect { todo }
+            coEvery { repository.update(todo) } returns effect { 1 }
 
             service.update(todo).toEither().shouldBeRight().shouldBeEqual(todo)
 
@@ -91,7 +93,7 @@ class TodoServiceTest : FunSpec({
     context("delete") {
         test("deleting an valid todo should return the deleted todo id") {
             val id = UUID.randomUUID()
-            coEvery { repository.delete(id) } returns effect { id }
+            coEvery { repository.delete(id) } returns effect { 1 }
 
             service.delete(id).toEither().shouldBeRight(id)
 
@@ -114,7 +116,7 @@ class TodoServiceTest : FunSpec({
             val todos = listOf(todo)
             coEvery { repository.findAll() } returns effect { todos }
 
-            service.findAll().toEither().shouldBeRight(todos)
+            service.findAll().toEither().shouldBeRight().shouldBe(todos)
 
             coVerify { repository.findAll() }
         }
@@ -129,3 +131,5 @@ class TodoServiceTest : FunSpec({
         }
     }
 })
+
+

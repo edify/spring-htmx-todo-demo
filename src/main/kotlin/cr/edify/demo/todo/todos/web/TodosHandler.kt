@@ -9,6 +9,8 @@ import cr.edify.demo.todo.web.AbstractHandler
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.micrometer.core.instrument.kotlin.asContextElement
 import io.micrometer.observation.ObservationRegistry
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.toList
 import org.springframework.context.annotation.Bean
 import org.springframework.http.MediaType.APPLICATION_JSON
 import org.springframework.stereotype.Component
@@ -23,7 +25,8 @@ import java.util.UUID
 private val logger = KotlinLogging.logger {}
 
 @Component
-class TodosHandler(private val todosService: TodosService, private val observationRegistry: ObservationRegistry) : AbstractHandler() {
+class TodosHandler(private val todosService: TodosService, private val observationRegistry: ObservationRegistry) :
+    AbstractHandler() {
     @Bean
     fun router() = coRouter {
         context { observationRegistry.asContextElement() }
@@ -41,7 +44,7 @@ class TodosHandler(private val todosService: TodosService, private val observati
     }
 
     suspend fun all(req: ServerRequest): ServerResponse {
-        return todosService.findAll().fold(::handleError) { todos: List<Todo> ->
+        return todosService.findAll().fold(::handleError) { todos ->
             withCsrfToken(req) { csrfToken ->
                 respondHtml { todosComponent(todos, csrfToken) }
             }

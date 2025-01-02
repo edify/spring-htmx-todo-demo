@@ -8,29 +8,32 @@ import cr.edify.demo.todo.errors.DataAccessError
 import cr.edify.demo.todo.errors.IntegrityConstraintViolationError
 import cr.edify.demo.todo.errors.NotFoundError
 import cr.edify.demo.todo.errors.UnknownDataAccessError
+import cr.edify.demo.todo.repository.BaseRepository
 import cr.edify.demo.todo.todos.model.Todo
 import cr.edify.demo.todo.todos.model.toRecord
-import kotlinx.coroutines.flow.map
+import io.r2dbc.spi.ConnectionFactory
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.reactive.asFlow
-import kotlinx.coroutines.reactor.awaitSingle
 import org.jooq.DSLContext
-import org.jooq.exception.IntegrityConstraintViolationException
-import org.jooq.exception.NoDataFoundException
+import org.springframework.dao.DataIntegrityViolationException
+import org.springframework.dao.EmptyResultDataAccessException
+import org.springframework.r2dbc.core.DatabaseClient
+import org.springframework.r2dbc.core.awaitRowsUpdated
 import org.springframework.stereotype.Repository
-import reactor.kotlin.core.publisher.toMono
 import java.util.UUID
 
 @Repository
-class TodosRepositoryImpl(private val jooq: DSLContext) : TodosRepository {
-    override suspend fun save(todo: Todo): Effect<DataAccessError, Todo> {
+class TodosRepositoryImpl(private val jooq: DSLContext, databaseClient: DatabaseClient) :
+    TodosRepository, BaseRepository(databaseClient) {
+
+    override suspend fun save(todo: Todo): Effect<DataAccessError, Long> {
         return effect {
             catch({
-                jooq.insertInto(TODOS).set(todo.toRecord())
-                    .returning().toMono().awaitSingle().into(Todo::class.java)
+                query(jooq.insertInto(TODOS).set(todo.toRecord())).fetch().awaitRowsUpdated()
             }) { t: Throwable ->
                 when (t) {
-                    is IntegrityConstraintViolationException -> raise(IntegrityConstraintViolationError(t))
+                    is DataIntegrityViolationException -> raise(IntegrityConstraintViolationError(t))
                     else -> raise(UnknownDataAccessError(t))
                 }
             }
@@ -40,38 +43,37 @@ class TodosRepositoryImpl(private val jooq: DSLContext) : TodosRepository {
     override suspend fun findAll(): Effect<DataAccessError, List<Todo>> {
         return effect {
             catch({
-                jooq.selectFrom(TODOS)
-                    .orderBy(TODOS.CREATED_AT.asc())
-                    .asFlow()
-                    .map { it.into(Todo::class.java) }
-                    .toList()
+                query(jooq.selectFrom(TODOS).orderBy(TODOS.CREATED_AT.asc()))
+                    .mapProperties(Todo::class.java).all().asFlow().toList()
             }) { t: Throwable -> raise(UnknownDataAccessError(t)) }
         }
     }
 
-    override suspend fun delete(id: UUID): Effect<DataAccessError, UUID> {
+    override suspend fun delete(id: UUID): Effect<DataAccessError, Long> {
         return effect {
             catch({
-                jooq.delete(TODOS).where(TODOS.ID.eq(id)).returning(TODOS.ID).toMono().awaitSingle().id
+                query(jooq.delete(TODOS).where(TODOS.ID.eq(id)).returning(TODOS.ID))
+                    .fetch()
+                    .awaitRowsUpdated()
             }) { t: Throwable ->
                 when (t) {
-                    is NoSuchElementException -> raise(NotFoundError)
-                    is NoDataFoundException -> raise(NotFoundError)
-                    is IntegrityConstraintViolationException -> raise(IntegrityConstraintViolationError(t))
+                    is EmptyResultDataAccessException -> raise(NotFoundError)
+                    is DataIntegrityViolationException -> raise(IntegrityConstraintViolationError(t))
                     else -> raise(UnknownDataAccessError(t))
                 }
             }
         }
     }
 
-    override suspend fun update(todo: Todo): Effect<DataAccessError, Todo> {
+    override suspend fun update(todo: Todo): Effect<DataAccessError, Long> {
         return effect {
             catch({
-                jooq.update(TODOS).set(todo.toRecord())
-                    .where(TODOS.ID.eq(todo.id)).returning().toMono().awaitSingle().into(Todo::class.java)
+                query(jooq.update(TODOS).set(todo.toRecord()).where(TODOS.ID.eq(todo.id)).returning())
+                    .fetch()
+                    .awaitRowsUpdated()
             }) { t: Throwable ->
                 when (t) {
-                    is IntegrityConstraintViolationException -> raise(IntegrityConstraintViolationError(t))
+                    is DataIntegrityViolationException -> raise(IntegrityConstraintViolationError(t))
                     else -> raise(UnknownDataAccessError(t))
                 }
             }
