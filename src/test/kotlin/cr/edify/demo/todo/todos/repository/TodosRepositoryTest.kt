@@ -276,7 +276,8 @@ class TodosRepositoryTest : FunSpec({
             every { mockExecStep.fetch() } returns fetchSpec
             every { fetchSpec.rowsUpdated() } returns Mono.error(e)
 
-            repository.update(todo).toEither().shouldBeLeft().shouldBeTypeOf<IntegrityConstraintViolationError>().cause.shouldBe(e)
+            repository.update(todo).toEither().shouldBeLeft()
+                .shouldBeTypeOf<IntegrityConstraintViolationError>().cause.shouldBe(e)
 
             verify { databaseClient.sql(updateSQL) }
             verify { mockExecStep.bindValues(listOf(todo.id, todo.task, todo.completed, todo.id)) }

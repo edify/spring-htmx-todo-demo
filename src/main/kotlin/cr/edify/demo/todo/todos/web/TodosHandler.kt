@@ -1,6 +1,7 @@
 package cr.edify.demo.todo.todos.web
 
 import arrow.core.raise.fold
+import cr.edify.demo.todo.config.security.AuthenticationFacade
 import cr.edify.demo.todo.todos.model.Todo
 import cr.edify.demo.todo.todos.service.TodosService
 import cr.edify.demo.todo.todos.web.components.editTodoComponent
@@ -23,7 +24,11 @@ import java.util.UUID
 private val logger = KotlinLogging.logger {}
 
 @Component
-class TodosHandler(private val todosService: TodosService, private val observationRegistry: ObservationRegistry) :
+class TodosHandler(
+    private val todosService: TodosService,
+    private val observationRegistry: ObservationRegistry,
+    private val authenticationFacade: AuthenticationFacade
+) :
     AbstractHandler() {
     @Bean
     fun router() = coRouter {

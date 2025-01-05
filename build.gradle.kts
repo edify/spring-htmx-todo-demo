@@ -89,7 +89,7 @@ dependencies {
     testImplementation("io.kotest:kotest-runner-junit5:5.9.1")
     testImplementation("io.kotest:kotest-framework-datatest:5.9.1")
     testImplementation("io.kotest.extensions:kotest-assertions-arrow:1.4.0")
-    testImplementation("it.skrape:skrapeit:1.2.2")
+    testImplementation("it.skrape:skrapeit:1.3.0-alpha.2")
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 

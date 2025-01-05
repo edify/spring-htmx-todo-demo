@@ -19,8 +19,6 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import io.mockk.slot
-import kotlinx.coroutines.flow.asFlow
-import kotlinx.coroutines.flow.toList
 import java.util.UUID
 
 class TodoServiceTest : FunSpec({
