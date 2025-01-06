@@ -1,8 +1,11 @@
 package cr.edify.demo.todo.todos.web
 
 import arrow.core.raise.fold
+import cr.edify.demo.todo.common.model.Id
 import cr.edify.demo.todo.config.security.AuthenticationFacade
+import cr.edify.demo.todo.todos.model.CreateTodoDto
 import cr.edify.demo.todo.todos.model.Todo
+import cr.edify.demo.todo.todos.model.UpdateTodoDto
 import cr.edify.demo.todo.todos.service.TodosService
 import cr.edify.demo.todo.todos.web.components.editTodoComponent
 import cr.edify.demo.todo.todos.web.components.todosComponent
@@ -23,6 +26,8 @@ import java.util.UUID
 
 private val logger = KotlinLogging.logger {}
 
+private const val ID = "id"
+
 @Component
 class TodosHandler(
     private val todosService: TodosService,
@@ -37,8 +42,8 @@ class TodosHandler(
         GET("/todos", ::all)
         accept(APPLICATION_JSON).nest {
             POST("/todos", ::create)
-            DELETE("/todos/{id}", ::delete)
-            PUT("/todos/{id}", ::update)
+            DELETE("/todos/{$ID}", ::delete)
+            PUT("/todos/{$ID}", ::update)
         }
     }
 
@@ -47,7 +52,7 @@ class TodosHandler(
     }
 
     suspend fun all(req: ServerRequest): ServerResponse {
-        return todosService.findAll().fold(::handleError) { todos ->
+        return todosService.findAllByOwner().fold(::handleError) { todos ->
             withCsrfToken(req) { csrfToken ->
                 respondHtml { todosComponent(todos, csrfToken) }
             }
@@ -55,21 +60,21 @@ class TodosHandler(
     }
 
     suspend fun create(req: ServerRequest): ServerResponse {
-        return todosService.create(req.awaitBody<TodoForm>().task).fold(::handleError) { todo: Todo ->
+        return todosService.create(req.awaitBody<CreateTodoDto>()).fold(::handleError) { todo: Todo ->
             withCsrfToken(req) { csrfToken -> respondHtmlFragment { editTodoComponent(todo, csrfToken) } }
         }
     }
 
     suspend fun delete(req: ServerRequest): ServerResponse {
-        val id = UUID.fromString(req.pathVariable("id"))
+        val id = Id(UUID.fromString(req.pathVariable(ID)))
 
         return todosService.delete(id).fold(::handleError) { ServerResponse.ok().buildAndAwait() }
     }
 
     suspend fun update(req: ServerRequest): ServerResponse {
-        val id = UUID.fromString(req.pathVariable("id"))
+        val id = UUID.fromString(req.pathVariable(ID))
 
-        return todosService.update(req.awaitBody<TodoForm>().toTodo(id)).fold(::handleError) { todo: Todo ->
+        return todosService.update(req.awaitBody<UpdateTodoDto>()).fold(::handleError) { todo: Todo ->
             withCsrfToken(req) { csrfToken -> respondHtmlFragment { editTodoComponent(todo, csrfToken) } }
         }
     }

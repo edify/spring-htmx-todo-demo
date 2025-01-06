@@ -73,6 +73,8 @@ fun WebComponent.editTodoComponent(todo: Todo, csrfToken: CsrfToken) {
                 action = "/todos/${todo.id}",
                 csrfToken = csrfToken
             ) {
+                hiddenInput(name = "id") { value = todo.id.value.toString() }
+                hiddenInput(name = "ownerId") { value = todo.ownerId.value }
                 hiddenInput(name = "task") { value = todo.task }
                 hiddenInput(name = "completed") { value = (!todo.completed).toString() }
             }

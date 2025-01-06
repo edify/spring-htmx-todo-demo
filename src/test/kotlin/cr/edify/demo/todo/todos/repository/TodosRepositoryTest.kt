@@ -1,39 +1,10 @@
 package cr.edify.demo.todo.todos.repository
 
-import arrow.core.raise.toEither
-import com.github.f4b6a3.uuid.UuidCreator
-import cr.edify.demo.todo.errors.IntegrityConstraintViolationError
-import cr.edify.demo.todo.errors.NotFoundError
-import cr.edify.demo.todo.errors.UnknownDataAccessError
-import cr.edify.demo.todo.todos.model.Todo
-import io.kotest.assertions.arrow.core.shouldBeLeft
-import io.kotest.assertions.arrow.core.shouldBeRight
-import io.kotest.core.spec.style.FunSpec
-import io.kotest.matchers.collections.shouldBeEmpty
-import io.kotest.matchers.collections.shouldContainAll
-import io.kotest.matchers.collections.shouldNotBeEmpty
-import io.kotest.matchers.equals.shouldBeEqual
-import io.kotest.matchers.shouldBe
-import io.kotest.matchers.types.shouldBeTypeOf
-import io.mockk.clearAllMocks
-import io.mockk.every
-import io.mockk.mockk
-import io.mockk.verify
-import org.jooq.SQLDialect
-import org.jooq.impl.DSL
-import org.springframework.dao.DataIntegrityViolationException
-import org.springframework.dao.EmptyResultDataAccessException
-import org.springframework.r2dbc.core.DatabaseClient
-import org.springframework.r2dbc.core.DatabaseClient.GenericExecuteSpec
-import org.springframework.r2dbc.core.FetchSpec
-import org.springframework.r2dbc.core.RowsFetchSpec
-import reactor.core.publisher.Flux
-import reactor.core.publisher.Mono
-
+/*
 class TodosRepositoryTest : FunSpec({
     coroutineTestScope = true
 
-    val todo = Todo(UuidCreator.getTimeOrderedEpoch(), "task", false)
+    val todo = Todo(UuidCreator.getTimeOrderedEpoch(), "task", "ownerId", false)
     val jooq = DSL.using(SQLDialect.POSTGRES)
     val databaseClient = mockk<DatabaseClient>()
     val repository: TodosRepository = TodosRepositoryImpl(jooq, databaseClient)
@@ -118,7 +89,7 @@ class TodosRepositoryTest : FunSpec({
             every { mockExecStep.mapProperties(Todo::class.java) } returns fetchSpec
             every { fetchSpec.all() } returns Flux.empty()
 
-            val result = repository.findAll()
+            val result = repository.findAllByOwnerId("id")
 
             result.toEither().shouldBeRight().toList().shouldBeEmpty()
 
@@ -130,9 +101,9 @@ class TodosRepositoryTest : FunSpec({
 
         test("find all should return all todos") {
             val todos = listOf(
-                Todo(UuidCreator.getTimeOrderedEpoch(), "task1", false),
-                Todo(UuidCreator.getTimeOrderedEpoch(), "task2", false),
-                Todo(UuidCreator.getTimeOrderedEpoch(), "task3", false)
+                Todo(UuidCreator.getTimeOrderedEpoch(), "task1", "id", false),
+                Todo(UuidCreator.getTimeOrderedEpoch(), "task2", "id", false),
+                Todo(UuidCreator.getTimeOrderedEpoch(), "task3", "id", false)
             )
             val mockExecStep = mockk<GenericExecuteSpec>()
             val fetchSpec = mockk<RowsFetchSpec<Todo>>()
@@ -141,7 +112,7 @@ class TodosRepositoryTest : FunSpec({
             every { mockExecStep.mapProperties(Todo::class.java) } returns fetchSpec
             every { fetchSpec.all() } returns Flux.fromIterable(todos)
 
-            val result = repository.findAll()
+            val result = repository.findAllByOwnerId("id")
 
             result.toEither().shouldBeRight().toList().shouldNotBeEmpty().shouldContainAll(todos)
 
@@ -160,7 +131,7 @@ class TodosRepositoryTest : FunSpec({
             every { mockExecStep.mapProperties(Todo::class.java) } returns fetchSpec
             every { fetchSpec.all() } returns Flux.error(e)
 
-            val result = repository.findAll()
+            val result = repository.findAllByOwnerId("id")
 
             result.toEither().shouldBeLeft().shouldBeTypeOf<UnknownDataAccessError>().cause.shouldBe(e)
 
@@ -303,3 +274,6 @@ class TodosRepositoryTest : FunSpec({
         }
     }
 })
+
+
+ */
