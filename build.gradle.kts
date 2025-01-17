@@ -10,7 +10,7 @@ plugins {
     id("io.spring.dependency-management") version "1.1.7"
     id("org.flywaydb.flyway") version "11.0.0"
     id("org.jooq.jooq-codegen-gradle") version "3.19.15"
-    id("org.jetbrains.kotlinx.kover") version "0.9.0"
+    //id("org.jetbrains.kotlinx.kover") version "0.9.0"
 }
 
 group = "cr.edify.demo"
@@ -56,7 +56,6 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-slf4j")
     implementation("org.jooq:jooq-kotlin")
-    implementation("org.jooq:jooq-kotlin-coroutines:${dependencyManagement.importedProperties["jooq.version"]}")
     implementation("com.github.f4b6a3:uuid-creator:6.0.0")
     implementation("io.arrow-kt:arrow-core")
     implementation("io.arrow-kt:arrow-fx-coroutines")
@@ -120,7 +119,7 @@ tasks.named<BootBuildImage>("bootBuildImage") {
 
 tasks.withType<Test> {
     useJUnitPlatform()
-    finalizedBy(tasks.koverHtmlReport)
+//    finalizedBy(tasks.koverHtmlReport)
 }
 
 val databaseContainer = createDatabaseContainer()

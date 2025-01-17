@@ -55,9 +55,7 @@ fun WebComponent.todosComponent(todos: List<Todo>, csrfToken: CsrfToken) {
     }
     div(classes = "todos-list") {
         id = "todos"
-        runBlocking {
             todos.forEach { todo -> editTodoComponent(todo, csrfToken) }
-        }
     }
 }
 
